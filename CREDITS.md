@@ -23,7 +23,7 @@ organizations behind these projects.
 6. [httpx](https://github.com/encode/httpx) v0.28.1 - License: [BSD-3-Clause](https://github.com/encode/httpx/blob/master/LICENSE.md)
 7. [orjson](https://github.com/ijl/orjson) v3.12.0 - License: [MIT](https://github.com/ijl/orjson/blob/master/LICENSE-MIT)
 8. [SlowAPI](https://github.com/laurents/slowapi) v0.1.10 - License: [MIT](https://github.com/laurentS/slowapi/blob/master/LICENSE)
-9. [PyMongo](https://github.com/mongodb/mongo-python-driver) v4.18.0 - License: [Apache 2.0](https://github.com/mongodb/mongo-python-driver/blob/main/LICENSE)
+9. [PyMongo](https://github.com/mongodb/mongo-python-driver) v4.18.1 - License: [Apache 2.0](https://github.com/mongodb/mongo-python-driver/blob/main/LICENSE)
 10. [edge-tts](https://github.com/rany2/edge-tts) v7.2.8 - License: [MIT](https://github.com/rany2/edge-tts/blob/master/LICENSE)
 11. [FastAPI](https://github.com/tiangolo/fastapi) v0.141.1 - License: [MIT](https://github.com/fastapi/fastapi/blob/master/LICENSE)
 12. [Pydantic](https://github.com/pydantic/pydantic) v2.13.5 - License: [MIT](https://github.com/pydantic/pydantic/blob/main/LICENSE)

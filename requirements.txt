@@ -6,7 +6,7 @@ pytest==9.1.1
 httpx==0.28.1
 orjson==3.12.0
 slowapi==0.1.10
-pymongo==4.18.0
+pymongo==4.18.1
 edge-tts==7.2.8
 fastapi==0.141.1
 pydantic==2.13.5
