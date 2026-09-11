@@ -101,7 +101,7 @@ These endpoints are bound directly to the `app_v1_language` router and operate u
 * **Description:** Converts custom English text content into a high-quality, synthesized spoken audio file stream using premium Microsoft neural AI voice models.
 * **HTTP Method:** `POST`
 * **Response Type & Schema:** `audio/mpeg` (StreamingResponse)
-  * *Returns a raw binary stream of the synthesized audio file payload directly (No structured JSON `data` payload wrapper is used for this streaming response binary).*
+  * *Returns a raw binary stream of the synthesized audio file payload directly. Includes a `Content-Disposition: attachment; filename="speech.mp3"` header for automated client-side file downloads (No structured JSON wrapper is returned on status `200`).*
 * **Query Parameters:** None
 * **Headers Required:** None
 * **Request Body Parameters (`application/json`):**
@@ -111,7 +111,7 @@ These endpoints are bound directly to the `app_v1_language` router and operate u
   * `pitch` *(StrictStr, Optional)*: The relative structural vocal frequency pitch adjustment string. Defaults to `+0Hz`.
 * **Custom Rate Limit:** 10 requests per minute per IP address.
 * **Possible Local Exceptions:**
-  * `502 Bad Gateway` (`UpstreamServiceError`): Dispatched when the underlying Microsoft Edge TTS communication loop fails, drops, or encounters an upstream connection exception.
+  * `502 Bad Gateway` (`UpstreamServiceError`): Dispatched as a structured JSON response when the upstream Microsoft Edge TTS service fails to establish a connection, closes the WebSocket prematurely, or yields an empty audio stream without payload chunks.
 * **Example Request URL:** `https://api.anikethchavare.com/v1/language/speech`
 * **Example Request Headers:** None
 * **Example Request Body:**
@@ -123,7 +123,7 @@ These endpoints are bound directly to the `app_v1_language` router and operate u
     "pitch": "-5Hz"
 }
 ```
-* **Example Response:** Binary data stream of the generated `audio/mpeg` asset (MP3 file).
+* **Example Response:** Raw binary data stream of the generated `audio/mpeg` asset (`speech.mp3`).
 
 <hr>
 

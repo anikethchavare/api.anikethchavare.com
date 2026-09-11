@@ -22,11 +22,16 @@ from app import rate_limiter
 
 import httpx
 import orjson
+import logging
 import edge_tts
 from pydantic import StrictStr, StrictBool
 
 from fastapi.responses import StreamingResponse
 from fastapi import APIRouter, Request, BackgroundTasks, Query, Body
+
+# Initializing the Logger
+logging.basicConfig(level=logging.WARNING)
+logger = logging.getLogger(__name__)
 
 # Initializing the "app_v1_language" API Router
 app_v1_language = APIRouter(prefix="/language")
@@ -129,33 +134,58 @@ async def app_v1_language_speech(
         rate: StrictStr = Body("+0%", embed=True, description="The relative speaking rate modification percentage string."),
         pitch: StrictStr = Body("+0Hz", embed=True, description="The relative structural voice pitch adjustment string.")
 ):
+    # Initializing the Microsoft Edge TTS Communication Manager
+    communicate = edge_tts.Communicate(text=text, voice=voice, rate=rate, pitch=pitch)
+    first_chunk = None
+    
+    # Pre-Fetch First Audio Chunk to Verify Upstream Connectivity
     try:
-        # Initializing the Microsoft Edge TTS Communication Manager
-        communicate = edge_tts.Communicate(text=text, voice=voice, rate=rate, pitch=pitch)
+        stream_iter = communicate.stream()
+        
+        async for chunk in stream_iter:
+            if chunk["type"] == "audio":
+                first_chunk = chunk["data"]
+                break
+    except Exception as exception:
+        logger.error(f"MICROSOFT EDGE TTS ERROR: Failed to connect or retrieve initial chunk: {exception}")
+    
+    if first_chunk is None:
+        logger.error("MICROSOFT EDGE TTS ERROR: Upstream service returned no audio data.")
 
-        # Asynchronous Generator
-        async def audio_stream_generator():
-            async for chunk in communicate.stream():
-                if chunk["type"] == "audio":
-                    yield chunk["data"]
-
-        # Purely for Request Logging
-        utils.send_response(
-            request=request,
-            status_code=200,
-            success=True,
-            message="Successfully converted text into spoken audio.",
-            background_tasks=background_tasks,
-            meta={"rate_limit": "10 requests per minute."}
-        )
-
-        return StreamingResponse(audio_stream_generator(), media_type="audio/mpeg", background=background_tasks)
-    except Exception:
         return utils.send_response(
             request=request,
             status_code=502,
             success=False,
-            message="UpstreamServiceError: An unexpected error occurred while converting text into spoken audio. Please try again later.",
+            message="UpstreamServiceError: An unexpected error occurred while converting text into audio. Please try again later.",
             background_tasks=background_tasks,
             meta={"rate_limit": "10 requests per minute."}
         )
+    
+    # Asynchronous Audio Generator for Remaining Stream
+    async def audio_stream_generator():
+        try:
+            yield first_chunk
+            
+            async for chunk in stream_iter:
+                if chunk["type"] == "audio":
+                    yield chunk["data"]
+        except Exception as exception:
+            logger.error(f"MICROSOFT EDGE TTS ERROR: Connection dropped mid-stream: {exception}")
+            yield b""
+
+    # Purely for Request Logging
+    utils.send_response(
+        request=request,
+        status_code=200,
+        success=True,
+        message="Successfully converted text into audio.",
+        background_tasks=background_tasks,
+        meta={"rate_limit": "10 requests per minute."}
+    )
+    
+    return StreamingResponse(
+        audio_stream_generator(),
+        media_type="audio/mpeg",
+        headers={"Content-Disposition": 'attachment; filename="speech.mp3"'},
+        background=background_tasks
+    )

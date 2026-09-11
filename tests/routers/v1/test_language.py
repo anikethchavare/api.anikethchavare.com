@@ -21,6 +21,7 @@ from server import app
 
 import respx
 import httpx
+from unittest.mock import patch
 from fastapi.testclient import TestClient
 
 # Initializing the TestClient
@@ -123,6 +124,8 @@ def test_app_v1_language_speech_success():
     response = client.post("/v1/language/speech", json=payload)
     assert response.status_code == 200
     assert response.headers["content-type"] == "audio/mpeg"
+    assert response.headers["content-disposition"] == 'attachment; filename="speech.mp3"'
+    assert len(response.content) > 0
 
 def test_app_v1_language_speech_validation_failure():
     """ Tests safety triggers when input payload string rules are violated (422 Handling). """
@@ -134,3 +137,46 @@ def test_app_v1_language_speech_validation_failure():
     response = client.post("/v1/language/speech", json=payload)
     assert response.status_code == 422
     assert response.json()["success"] is False
+
+def test_app_v1_language_speech_upstream_failure_empty_stream():
+    """ Tests fallback execution when edge-tts yields no audio data chunks (502 Handling). """
+
+    payload = {
+        "text": "Hello world",
+        "voice": "en-US-ChristopherNeural",
+        "rate": "+0%",
+        "pitch": "+0Hz"
+    }
+
+    async def mock_empty_stream(self):
+        yield {"type": "WordBoundary", "data": "dummy"}
+
+    with patch("edge_tts.Communicate.stream", new=mock_empty_stream):
+        response = client.post("/v1/language/speech", json=payload)
+        assert response.status_code == 502
+        
+        data = response.json()
+        assert data["success"] is False
+        assert "UpstreamServiceError" in data["message"]
+
+def test_app_v1_language_speech_upstream_connection_exception():
+    """ Tests graceful error recovery when upstream socket or network drops fail (502 Handling). """
+
+    payload = {
+        "text": "Hello world",
+        "voice": "en-US-ChristopherNeural",
+        "rate": "+0%",
+        "pitch": "+0Hz"
+    }
+
+    async def mock_broken_stream(self):
+        raise ConnectionError("WebSocket handshake timed out")
+        yield
+
+    with patch("edge_tts.Communicate.stream", new=mock_broken_stream):
+        response = client.post("/v1/language/speech", json=payload)
+        assert response.status_code == 502
+        
+        data = response.json()
+        assert data["success"] is False
+        assert "UpstreamServiceError" in data["message"]
