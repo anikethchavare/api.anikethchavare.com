@@ -81,7 +81,7 @@ logging.basicConfig(level=logging.WARNING)
 logger = logging.getLogger(__name__)
 
 # Configuring Middleware for Secure Public Access
-if os.getenv("VERCEL") == 1:
+if os.getenv("VERCEL") == "1":
     app.add_middleware(HTTPSRedirectMiddleware)
 
 app.add_middleware(
