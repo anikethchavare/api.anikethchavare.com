@@ -16,7 +16,7 @@ The format will be:
 - Performance
 - Documentation
 
-## [Unreleased]
+## [1.4.0] - 2026-12-04
 
 ### Added
 - Introduced the following utility namespaces under the `/v1` prefix: `ghost-protocol`.
@@ -313,6 +313,7 @@ ensure frontend stability.
 - Established `requirements.txt` with core dependencies (FastAPI, Pydantic).
 
 ---
+[1.4.0]: https://github.com/anikethchavare/api.anikethchavare.com/releases/tag/v1.4.0
 [1.3.2]: https://github.com/anikethchavare/api.anikethchavare.com/releases/tag/v1.3.2
 [1.3.1]: https://github.com/anikethchavare/api.anikethchavare.com/releases/tag/v1.3.1
 [1.3.0]: https://github.com/anikethchavare/api.anikethchavare.com/releases/tag/v1.3.0
