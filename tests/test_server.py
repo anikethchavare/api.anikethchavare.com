@@ -42,21 +42,6 @@ def test_app_health():
     assert response.status_code in [200, 503]
     assert "health_checks" in response.json()["data"]
 
-# Test Routes 3: Clear Request Logs (app)
-def test_app_clear_request_logs_unauthorized():
-    """ Tests that the request logs clearance route blocks unauthenticated cron targets. """
-
-    response = client.get("/clear-request-logs", headers={"Authorization": "Bearer invalid_secret"})
-    assert response.status_code == 401
-    assert response.json()["success"] is False
-
-def test_app_clear_request_logs_authorized():
-    """ Tests successful clearance execution when a valid cron secret token matches. """
-
-    response = client.get("/clear-request-logs", headers={"Authorization": f"Bearer {settings.cron_secret}"})
-    assert response.status_code == 200
-    assert response.json()["success"] is True
-
 # Test Exception Handler 1: 429 (app)
 def test_app_exception_handler_429(monkeypatch):
     """ Tests global 429 handler and ensures limits fall back to local memory safely. """

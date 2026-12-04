@@ -79,13 +79,11 @@ Ensure you have **Python 3.10+** and a **PostgreSQL** database ready.
     * `DATABASE_URL`: Connection string to your Neon PostgreSQL database to store request logs and telemetry.
     * `UPSTASH_REDIS_URL`: The URL of the Redis (Upstash) instance in Vercel, or `"memory://"` for local RAM caching.
     * `ABLY_API_KEY`: Required for real-time messaging and token generation endpoints.
-    * `CRON_SECRET`: Can be anything you like, but must be kept a secret to ensure only Vercel Cron Jobs can purge the request logs.
 
     ```env
     DATABASE_URL=<YOUR_POSTGRESQL_DATABASE_URL>
     UPSTASH_REDIS_URL=<YOUR_UPSTASH_REDIS_CONNECTION_STRING>
     ABLY_API_KEY=<YOUR_ABLY_API_KEY>
-    CRON_SECRET=<YOUR_VERCEL_CRON_SECRET>
     ```
 
 3.  **Launch**:

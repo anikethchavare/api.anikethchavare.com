@@ -40,6 +40,7 @@ The format will be:
 - Updated `CREDITS.md` to reflect the new dependency versions.
 - Updated `README.md` with better formatting and clarity.
 - Added documentation for the endpoints under these utility namespaces: `ghost-protocol`.
+- Deleted instances where `Vercel Cron Jobs` was mentioned as the functionality no longer exists.
 
 ## [1.3.2] - 2026-09-05
 

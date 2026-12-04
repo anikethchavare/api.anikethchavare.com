@@ -16,12 +16,11 @@ Ensure you have **Python 3.10+** and a **PostgreSQL** database ready before proc
     pip install -r requirements.txt uvicorn
     ```
 
-2. **Environment Setup:** Add your `DATABASE_URL`, `UPSTASH_REDIS_URL`, `CRON_SECRET` to a `.env` file in the root directory. The `UPSTASH_REDIS_URL` is the URL of the Redis (Upstash) instance in Vercel. The `CRON_SECRET` can be anything you like, but must be kept a secret to ensure only Vercel Cron Jobs can purge the request logs.
+2. **Environment Setup:** Add your `DATABASE_URL` and `UPSTASH_REDIS_URL` to a `.env` file in the root directory. The `UPSTASH_REDIS_URL` is the URL of the Redis (Upstash) instance in Vercel.
 
     ```env
     DATABASE_URL=<YOUR_POSTGRESQL_DATABASE_URL>
     UPSTASH_REDIS_URL=<YOUR_UPSTASH_REDIS_CONNECTION_STRING>
-    CRON_SECRET=<YOUR_VERCEL_CRON_SECRET>
     ```
 
 3. **Launch:** Start the local development server.
