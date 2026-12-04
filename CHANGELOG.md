@@ -39,9 +39,10 @@ The format will be:
 
 ### Documentation
 - Updated `CREDITS.md` to reflect the new dependency versions.
-- Updated `README.md` with better formatting and clarity.
+- Updated `README.md` with better formatting, clarity, and latest dependency versions.
 - Added documentation for the endpoints under these utility namespaces: `ghost-protocol`.
 - Deleted instances where `Vercel Cron Jobs` was mentioned as the functionality no longer exists.
+- Updated documentation to reflect the integration of MongoDB Atlas (Vercel) for request logging.
 
 ## [1.3.2] - 2026-09-05
 

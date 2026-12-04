@@ -143,4 +143,4 @@ Handled entirely by the universal exception handler. This response is dispatched
 
 ## 2. 🧭 Next Guide
 
-* **[4_request_logging.md](./4_request_logging.md) $\rightarrow$** Learn more about the request and response information that is logged to the PostgreSQL database.
+* **[4_request_logging.md](./4_request_logging.md) $\rightarrow$** Learn more about the request and response information that is logged to the MongoDB database.

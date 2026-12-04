@@ -6,7 +6,7 @@ This document provides step-by-step instructions on how to configure, run, and d
 
 ## 1. 💻 Local Setup & Deployment
 
-Ensure you have **Python 3.10+** and a **PostgreSQL** database ready before proceeding.
+Ensure you have **Python 3.10+**, a **MongoDB** database (e.g., MongoDB Atlas), and an **Ably** account ready before proceeding.
 
 1. **Download & Install:** Clone the repository via Git or download and extract the source ZIP file of the latest release.
 
@@ -16,11 +16,12 @@ Ensure you have **Python 3.10+** and a **PostgreSQL** database ready before proc
     pip install -r requirements.txt uvicorn
     ```
 
-2. **Environment Setup:** Add your `DATABASE_URL` and `UPSTASH_REDIS_URL` to a `.env` file in the root directory. The `UPSTASH_REDIS_URL` is the URL of the Redis (Upstash) instance in Vercel.
+2. **Environment Setup:** Add your `MONGODB_URI`, `UPSTASH_REDIS_URL`, and `ABLY_API_KEY` to a `.env` file in the root directory. `UPSTASH_REDIS_URL` is the URL of your Upstash Redis instance (used for rate limiting).
 
     ```env
-    DATABASE_URL=<YOUR_POSTGRESQL_DATABASE_URL>
+    MONGODB_URI=<YOUR_MONGODB_CONNECTION_STRING>
     UPSTASH_REDIS_URL=<YOUR_UPSTASH_REDIS_CONNECTION_STRING>
+    ABLY_API_KEY=<YOUR_ABLY_API_KEY>
     ```
 
 3. **Launch:** Start the local development server.
@@ -53,10 +54,12 @@ Since the core engine is optimized for serverless environments, you can deploy i
 
 Follow the terminal prompts to log in, create a new project, and link your repository.
 
-3. **Set Environment Variables:** When prompted or after initialization, add your production database URL to your environment variables:
+3. **Set Environment Variables:** When prompted or after initialization, add your production environment variables:
 
     ```bash
-    vercel env add DATABASE_URL
+    vercel env add MONGODB_URI
+    vercel env add UPSTASH_REDIS_URL
+    vercel env add ABLY_API_KEY
     ```
 
 ### Option B: Via Vercel Dashboard (Browser)
@@ -64,7 +67,7 @@ Follow the terminal prompts to log in, create a new project, and link your repos
 1. **Push to Git:** Ensure your latest project changes are committed and pushed to your GitHub repository.
 2. **Import Project:** Go to the [Vercel Dashboard](https://vercel.com), click **Add New...**, and select **Project**.
 3. **Connect Repository:** Find and import your repository from your connected Git account.
-4. **Configure Environment Variables:** Under the **Environment Variables** dropdown, add a new key named `DATABASE_URL` and paste your production PostgreSQL connection string as the value.
+4. **Configure Environment Variables:** Under **Environment Variables**, add `MONGODB_URI` (your MongoDB Atlas connection string), `UPSTASH_REDIS_URL` (your Upstash Redis URL), and `ABLY_API_KEY`.
 5. **Deploy:** Click **Deploy**. Vercel will automatically build and assign a production URL to your deployment.
 
 <hr>
@@ -74,7 +77,7 @@ Follow the terminal prompts to log in, create a new project, and link your repos
 The test suite utilizes a localized environment structure to run integration tests without needing live network access to production third-party resources.
 
 * **Rate Limiting Isolation:** During `pytest` runs, the configuration hooks intercept external service requirements and mock/force `memory://` as the tracking backend. This prevents local development tests from consuming production Upstash service limits.
-* **Database Mocking:** Testing workflows simulate isolated execution paths ensuring that tests do not clear or pollute the live Neon PostgreSQL database instance.
+* **Database Mocking:** Testing workflows simulate isolated execution paths ensuring that tests do not write to or pollute the live MongoDB Atlas database.
 
 <hr>
 

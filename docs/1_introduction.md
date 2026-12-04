@@ -15,7 +15,7 @@ Every request routed  through the API is subject to strict security middleware l
 
 * **CORS Policy:** Cross-Origin Resource Sharing (CORS) rules are set to allow complete access to the public. This allows any frontend application, mobile app, program, or client script to make requests to the API.
 * **Security Headers:** The API automatically injects robust security headers into every single response payload to safeguard transactions.
-* **Rate Limiting:** To prevent server degradation and abuse, clients are limited to a strict global threshold of **60 requests per minute per IP address**. Exceeding this quota triggers an immediate `429 Too Many Requests` error. Some endpoints might have custom rate limits enforced.
+* **Rate Limiting:** To prevent server degradation and abuse, clients are limited to a strict global threshold of **60 requests per minute per IP address** (tracked globally via Upstash Redis). Exceeding this quota triggers an immediate `429 Too Many Requests` error. Some endpoints might have custom rate limits enforced.
 
 <hr>
 
@@ -92,7 +92,7 @@ These base endpoints are attached directly to the underlying application instanc
 * **Response Type & Schema:** `application/json` (JSONResponse)
   * `health_checks` *(Object)*: Nested diagnostics detailing the connectivity health of system backends.
     * `api` *(String)*: Validation status tracking the operational responsiveness of the FastAPI container instance (`pass` or `fail`).
-    * `database` *(String)*: Validation status tracking pool connectivity to the persistent relational database layer (`pass` or `fail`).
+    * `database` *(String)*: Validation status tracking connectivity to the MongoDB Atlas database (`pass` or `fail`).
 * **Query Parameters:** None
 * **Headers Required:** None
 * **Request Body Parameters (application/json):** None

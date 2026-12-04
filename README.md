@@ -18,7 +18,8 @@
     <img src="https://img.shields.io/badge/FastAPI-005863?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI">&nbsp;&nbsp;
     <img src="https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54" alt="Python">&nbsp;&nbsp;
     <img src="https://img.shields.io/badge/vercel-%23000000.svg?style=for-the-badge&logo=vercel&logoColor=white" alt="Vercel">&nbsp;&nbsp;
-    <img src="https://img.shields.io/badge/Postgresql-%23316192.svg?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL">&nbsp;&nbsp;
+    <img src="https://img.shields.io/badge/MongoDB-%234ea94b.svg?style=for-the-badge&logo=mongodb&logoColor=white" alt="MongoDB">&nbsp;
+    <img src="https://img.shields.io/badge/redis-%23DD0031.svg?style=for-the-badge&logo=redis&logoColor=white" alt="Redis">&nbsp;
     <img src="https://img.shields.io/badge/JSON-000000?style=for-the-badge&logo=json&logoColor=white" alt="JSON">
     <br><br>
     <img src="https://img.shields.io/badge/version-1.3.2-blue?style=for-the-badge&logo=github&logoColor=white" alt="Version">&nbsp;&nbsp;
@@ -48,9 +49,9 @@ This project leverages a modern, asynchronous Python stack to provide a high-per
 
 * **Framework: [FastAPI](https://fastapi.tiangolo.com/) (v0.165.1)** – Asynchronous framework for low-latency request handling.
 * **Validation: [Pydantic](https://docs.pydantic.dev/) (v2.14.4)** – Data validation and settings management using Python type hints.
-* **Rate Limiting: [SlowAPI](https://github.com/laurents/slowapi) (v0.1.10)** – Enforces per-endpoint rate limits to ensure service stability.
+* **Rate Limiting: [SlowAPI](https://github.com/laurents/slowapi) (v0.1.10)** – Enforces per-endpoint rate limits backed by [Upstash Redis](https://upstash.com) for distributed serverless quota tracking.
 * **Real-Time Messaging: [Ably Python SDK](https://github.com/ably/ably-python) (v3.1.4)** – Manages scoped capability tokens and real-time pub/sub infrastructure.
-* **Database: [PostgreSQL](https://vercel.com/marketplace/neon)** – Asynchronous telemetry and logging storage handled via `psycopg` pooling.
+* **Database: [MongoDB Atlas](https://www.mongodb.com/atlas)** – Telemetry and request logging storage handled via `pymongo` connection pooling with automated 30-day TTL retention.
 * **Deployment: [Vercel](https://vercel.com/)** –  Serverless hosting and edge-optimized global delivery.
 
 <hr>
@@ -64,7 +65,7 @@ This project leverages a modern, asynchronous Python stack to provide a high-per
 Point your HTTP client to `https://api.anikethchavare.com/v1` to begin. No authentication is required for public endpoints, but please adhere to the rate limit of 60 requests per minute.
 
 ### 💻 Method 2: Local Development
-Ensure you have **Python 3.10+** and a **PostgreSQL** database ready.
+Ensure you have **Python 3.10+** and a **MongoDB** database (e.g., MongoDB Atlas) ready.
 
 1.  **Download & Install:** Clone the repository via Git or download and extract the source ZIP file.
 
@@ -76,12 +77,12 @@ Ensure you have **Python 3.10+** and a **PostgreSQL** database ready.
 
 2.  **Environment Setup:** Add these environment variables to a `.env` file in the root directory.
     
-    * `DATABASE_URL`: Connection string to your Neon PostgreSQL database to store request logs and telemetry.
-    * `UPSTASH_REDIS_URL`: The URL of the Redis (Upstash) instance in Vercel, or `"memory://"` for local RAM caching.
+    * `MONGODB_URI`: Connection string to your MongoDB Atlas database to store request logs and telemetry.
+    * `UPSTASH_REDIS_URL`: The URL of your Upstash Redis instance (via Vercel or Upstash), or `"memory://"` for local RAM caching.
     * `ABLY_API_KEY`: Required for real-time messaging and token generation endpoints.
 
     ```env
-    DATABASE_URL=<YOUR_POSTGRESQL_DATABASE_URL>
+    MONGODB_URI=<YOUR_MONGODB_CONNECTION_STRING>
     UPSTASH_REDIS_URL=<YOUR_UPSTASH_REDIS_CONNECTION_STRING>
     ABLY_API_KEY=<YOUR_ABLY_API_KEY>
     ```
