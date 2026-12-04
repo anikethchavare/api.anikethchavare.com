@@ -22,7 +22,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 # Class 1: Settings
 class Settings(BaseSettings):
-    """ Constructs a "Settings" object with all environment variables. """
+    """ Application settings loaded from environment variables. """
 
     upstash_redis_url: str = Field(..., alias="UPSTASH_REDIS_URL")
     ably_api_key: str = Field(..., alias="ABLY_API_KEY")

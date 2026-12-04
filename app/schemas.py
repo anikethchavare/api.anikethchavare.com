@@ -25,7 +25,7 @@ API_VERSION = "1.3.2"
 
 # Class 1: APIResponse (Base)
 class APIResponse(BaseModel):
-    """ Constructs an "APIResponse" Pydantic model for an API response. """
+    """ Standardized Pydantic schema for all API responses. """
 
     success: bool
     message: str

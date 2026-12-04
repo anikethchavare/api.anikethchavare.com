@@ -90,7 +90,7 @@ async def log_request(
         data: The primary payload.
         meta: Additional context.
         api_version: The version of the API used.
-        timestamp: ISO 8601 formatted UTC timestamp.
+        timestamp: UTC timestamp of the request as a datetime object.
         status_code: The HTTP status code to return.
         ip_address: The IP address of the client making the request.
         user_agent: The browser or client string identifying the requester.
@@ -98,7 +98,7 @@ async def log_request(
         path: The specific endpoint path being accessed.
         vercel_execution_id: The unique execution trace ID injected by Vercel.
         http_version: The HTTP protocol version used for the request.
-        error_details: Traceback details in case of an error.
+        error_details: Traceback details in case of an error, or None if successful.
     """
     
     document = {

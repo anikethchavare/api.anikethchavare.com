@@ -29,6 +29,7 @@ The format will be:
 - Migrated request logging from PostgreSQL to MongoDB Atlas with an automated 30-day TTL log retention.
 - Updated type annotations, method signatures, and docstrings across helper modules.
 - Hardened `/v1/language/speech` with pre-flight stream verification and explicit attachment headers.
+- Updated docstrings of helper functions and classes in the `app` package.
 
 ### Fixed
 - Fixed an issue where calculating large factorials resulted in an `inf` (Infinity) response in `/v1/math/arithmetic/factorial` by serializing the result as a string.

@@ -45,15 +45,15 @@ def send_response(
     metadata such as unique request IDs and UTC timestamps.
 
     Args:
-        request: The incoming FastAPI request object used to retrieve state
-            information like processing time.
+        request: The incoming FastAPI request object used to retrieve state 
+            information such as request ID, timestamp, and telemetry data.
         status_code: The HTTP status code to return.
         success: A boolean indicating if the operation was successful.
         message: A human-readable summary of the response or error.
         background_tasks: An instance of FastAPI's "BackgroundTasks".
         data: The primary payload. If None, an empty dict is initialized.
-        meta: Additional context. If None, an empty dict is initialized.
-        error_details: Traceback details in case of an error.
+        meta: Additional contextual metadata to merge into the default rate-limit metadata.
+        error_details: Traceback details in case of an error. Defaults to None.
 
     Returns:
         A FastAPI JSONResponse object containing the serialized APIResponse
