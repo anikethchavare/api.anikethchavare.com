@@ -8,7 +8,7 @@ This document outlines the core baseline endpoints available under the Version 1
 
 ## 1. 📡 Endpoints
 
-These endpoints are bound directly to the `router_app_v1` router and operate under the `/v1` prefix namespace.
+These endpoints are bound directly to the `app_v1` router and operate under the `/v1` prefix namespace.
 
 ### 1. `/v1`
 * **Description:** Serves as the introductory entry point.
@@ -30,7 +30,11 @@ These endpoints are bound directly to the `router_app_v1` router and operate und
     "message": "Welcome to Version 1 of the API.",
     "data": {},
     "meta": {
-        "rate_limit": "60 requests per minute."
+        "rate_limit": "60 requests per minute.",
+        "help": "Check the API v1 documentation for available endpoints.",
+        "docs": "https://github.com/anikethchavare/api.anikethchavare.com/tree/main/docs/v1/1_core.md"
+        
+        
     },
     "api_version": "1.2.1",
     "timestamp": "2026-06-19T11:37:05.738455+00:00",

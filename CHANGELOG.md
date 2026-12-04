@@ -43,6 +43,7 @@ The format will be:
 - Added documentation for the endpoints under these utility namespaces: `ghost-protocol`.
 - Deleted instances where `Vercel Cron Jobs` was mentioned as the functionality no longer exists.
 - Updated documentation to reflect the integration of MongoDB Atlas (Vercel) for request logging.
+- Updated documentation to reflect the changes made to existing endpoints.
 
 ## [1.3.2] - 2026-09-05
 

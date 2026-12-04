@@ -44,8 +44,8 @@ These endpoints are bound directly to the `app_v1_language` router and operate u
 * **HTTP Method:** `GET`
 * **Response Type & Schema:** `application/json` (JSONResponse)
   * `word` *(String)*: The validated target English word being queried.
-  * `phonetics` *(Array[Object] | Null)*: List of pronunciation transcriptions and audio asset links. Omitted if `phonetics=false`.
-  * `definitions` *(Array | Null)*: Dictionary definitions. If `strict=true`, returns a flat array of strings; otherwise, returns an array of objects grouped by parts of speech. Omitted if `definitions=false`.
+  * `phonetics` *(Array[Object] | Null)*: List of pronunciation transcriptions and audio asset links. Set to `null` if `phonetics=false`.
+  * `definitions` *(Array | Null)*: Dictionary definitions. If `strict=true`, returns a flat array of strings; otherwise, returns an array of objects grouped by parts of speech (`part_of_speech`, `definitions`). Set to `null` if `definitions=false`.
   * `license` *(Object | Null)*: License metadata mapping for the queried word entry.
   * `source_urls` *(Array[String] | Null)*: List of source link URLs tracking the origin definition data.
 * **Query Parameters:**

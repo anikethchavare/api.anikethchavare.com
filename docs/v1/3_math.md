@@ -876,7 +876,9 @@ For faster navigation, select one of the following mathematical sub-utility name
     "message": "Welcome to the 'complex' sub-utility namespace under 'math'. Check the documentation for available endpoints.",
     "data": {},
     "meta": {
-        "rate_limit": "60 requests per minute."
+        "rate_limit": "60 requests per minute.",
+        "help": "Check the API v1 documentation (/math) for available endpoints.",
+        "docs": "https://github.com/anikethchavare/api.anikethchavare.com/tree/main/docs/v1/3_math.md"
     },
     "api_version": "1.2.2",
     "timestamp": "2026-06-26T12:01:00.000000+00:00",
@@ -1041,7 +1043,10 @@ For faster navigation, select one of the following mathematical sub-utility name
     "message": "Welcome to the 'geometry' sub-utility namespace under 'math'. Check the documentation for available endpoints.",
     "data": {},
     "meta": {
-        "rate_limit": "60 requests per minute."
+        "rate_limit": "60 requests per minute.",
+        "help": "Check the API v1 documentation (/math) for available endpoints.",
+        "docs": "https://github.com/anikethchavare/api.anikethchavare.com/tree/main/docs/v1/3_math.md"
+        
     },
     "api_version": "1.2.2",
     "timestamp": "2026-06-26T12:01:00.000000+00:00",
@@ -1199,12 +1204,12 @@ For faster navigation, select one of the following mathematical sub-utility name
   * `area` *(Float)*: The evaluated total 2D planar area boundary metric.
 * **Query Parameters:**
   * `shape` *(Literal, Required)*: Target structural framework profile to process. Allowed entries: `square`, `rectangle`, `circle`, `triangle`, `parallelogram`.
-  * `side` *(Integer/Float, Required)*: Explicit side length context. Required if `shape=square`.
-  * `length` *(Integer/Float, Required)*: Explicit primary base reach span. Required if `shape=rectangle`.
-  * `width` *(Integer/Float, Required)*: Explicit profile offset thickness. Required if `shape=rectangle`.
-  * `radius` *(Integer/Float, Required)*: Circular bounds center offset distance. Required if `shape=circle`.
-  * `base` *(Integer/Float, Required)*: Planar lower side span context. Required if `shape=triangle` or `shape=parallelogram`.
-  * `height` *(Integer/Float, Required)*: Linear vertical altitude magnitude. Required if `shape=triangle` or `shape=parallelogram`.
+  * `side` *(Integer/Float, Optional)*: Explicit side length context. Required if `shape=square`.
+  * `length` *(Integer/Float, Optional)*: Explicit primary base reach span. Required if `shape=rectangle`.
+  * `width` *(Integer/Float, Optional)*: Explicit profile offset thickness. Required if `shape=rectangle`.
+  * `radius` *(Integer/Float, Optional)*: Circular bounds center offset distance. Required if `shape=circle`.
+  * `base` *(Integer/Float, Optional)*: Planar lower side span context. Required if `shape=triangle` or `shape=parallelogram`.
+  * `height` *(Integer/Float, Optional)*: Linear vertical altitude magnitude. Required if `shape=triangle` or `shape=parallelogram`.
 * **Headers Required:** None
 * **Request Body Parameters (application/json):** None
 * **Custom Rate Limit:** None
@@ -1238,12 +1243,12 @@ For faster navigation, select one of the following mathematical sub-utility name
   * `volume` *(Float)*: The evaluated spatial capacity volume metric.
 * **Query Parameters:**
   * `shape` *(Literal, Required)*: Target spatial architecture model. Allowed entries: `cube`, `cuboid`, `sphere`, `hemisphere`, `cylinder`, `cone`, `square_pyramid`.
-  * `side` *(Integer/Float, Required)*: Linear edge context length. Required if `shape=cube`.
-  * `length` *(Integer/Float, Required)*: Spatial core length extension coordinate. Required if `shape=cuboid`.
-  * `width` *(Integer/Float, Required)*: Planar base bounding cross width. Required if `shape=cuboid`.
-  * `height` *(Integer/Float, Required)*: Bounding structural peak vertical elevation height. Required if `shape=cuboid`, `shape=cylinder`, `shape=cone`, or `shape=square_pyramid`.
-  * `radius` *(Integer/Float, Required)*: Interior focal structural origin distance. Required if `shape=sphere`, `shape=hemisphere`, `shape=cylinder`, or `shape=cone`.
-  * `base` *(Integer/Float, Required)*: Base profile side reach context. Required if `shape=square_pyramid`.
+  * `side` *(Integer/Float, Optional)*: Linear edge context length. Required if `shape=cube`.
+  * `length` *(Integer/Float, Optional)*: Spatial core length extension coordinate. Required if `shape=cuboid`.
+  * `width` *(Integer/Float, Optional)*: Planar base bounding cross width. Required if `shape=cuboid`.
+  * `height` *(Integer/Float, Optional)*: Bounding structural peak vertical elevation height. Required if `shape=cuboid`, `shape=cylinder`, `shape=cone`, or `shape=square_pyramid`.
+  * `radius` *(Integer/Float, Optional)*: Interior focal structural origin distance. Required if `shape=sphere`, `shape=hemisphere`, `shape=cylinder`, or `shape=cone`.
+  * `base` *(Integer/Float, Optional)*: Base profile side reach context. Required if `shape=square_pyramid`.
 * **Headers Required:** None
 * **Request Body Parameters (application/json):** None
 * **Custom Rate Limit:** None
@@ -1277,11 +1282,11 @@ For faster navigation, select one of the following mathematical sub-utility name
   * `surface_area` *(Float)*: The evaluated total exterior absolute surface area measurement context.
 * **Query Parameters:**
   * `shape` *(Literal, Required)*: Target spatial model setup framework. Allowed entries: `cube`, `cuboid`, `sphere`, `hemisphere`, `cylinder`, `cone`.
-  * `side` *(Integer/Float, Required)*: Bounding regular side face dimension length. Required if `shape=cube`.
-  * `length` *(Integer/Float, Required)*: Bounding length reach coordinate. Required if `shape=cuboid`.
-  * `width` *(Integer/Float, Required)*: Horizontal offset perimeter depth space. Required if `shape=cuboid`.
-  * `height` *(Integer/Float, Required)*: Vertical layout maximum altitude extension length. Required if `shape=cuboid` or `shape=cylinder`.
-  * `radius` *(Integer/Float, Required)*: Curved system base origin coordinate offset distance. Required if `shape=sphere`, `shape=hemisphere`, `shape=cylinder`, or `shape=cone`.
+  * `side` *(Integer/Float, Optional)*: Bounding regular side face dimension length. Required if `shape=cube`.
+  * `length` *(Integer/Float, Optional)*: Bounding length reach coordinate. Required if `shape=cuboid`.
+  * `width` *(Integer/Float, Optional)*: Horizontal offset perimeter depth space. Required if `shape=cuboid`.
+  * `height` *(Integer/Float, Optional)*: Vertical layout maximum altitude extension length. Required if `shape=cuboid`, `shape=cylinder`, or `shape=cone`.
+  * `radius` *(Integer/Float, Optional)*: Curved system base origin coordinate offset distance. Required if `shape=sphere`, `shape=hemisphere`, `shape=cylinder`, or `shape=cone`.
 * **Headers Required:** None
 * **Request Body Parameters (application/json):** None
 * **Custom Rate Limit:** None

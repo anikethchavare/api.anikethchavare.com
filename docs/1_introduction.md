@@ -62,7 +62,10 @@ These base endpoints are attached directly to the underlying application instanc
     "message": "A high-performance, general-purpose public REST API powered by FastAPI and Python.",
     "data": {},
     "meta": {
-        "rate_limit": "60 requests per minute."
+        "rate_limit": "60 requests per minute.",
+        "help": "Check the API documentation to learn how to use it.",
+        "docs": "https://github.com/anikethchavare/api.anikethchavare.com/tree/main/docs/1_introduction.md"
+      
     },
     "api_version": "1.2.1",
     "timestamp": "2026-06-19T03:50:27.795509+00:00",
@@ -71,22 +74,7 @@ These base endpoints are attached directly to the underlying application instanc
 }
 ```
 
-### 2. `/favicon.ico` and `/favicon.png`
-* **Description:** Retrieves the standard graphic favicon of the API.
-* **HTTP Method:** `GET`
-* **Response Type & Schema:** `image/png` (FileResponse)
-  * *Returns the raw binary image data of the favicon directly (No structured JSON `data` payload wrapper is used for this file response).*
-* **Query Parameters:** None
-* **Headers Required:** None
-* **Request Body Parameters (application/json):** None
-* **Custom Rate Limit:** None
-* **Possible Local Exceptions:** None
-* **Example Request URL:** `https://api.anikethchavare.com/favicon.ico` or `https://api.anikethchavare.com/favicon.png`
-* **Example Request Headers:** None
-* **Example Request Body:** None
-* **Example Response:** Binary stream of image/png asset.
-
-### 3. `/health`
+### 2. `/health`
 * **Description:** Performs an operational check to verify the overall health, status, and availability of the API.
 * **HTTP Method:** `GET`
 * **Response Type & Schema:** `application/json` (JSONResponse)
