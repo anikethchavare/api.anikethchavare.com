@@ -1046,7 +1046,6 @@ For faster navigation, select one of the following mathematical sub-utility name
         "rate_limit": "60 requests per minute.",
         "help": "Check the API v1 documentation (/math) for available endpoints.",
         "docs": "https://github.com/anikethchavare/api.anikethchavare.com/tree/main/docs/v1/3_math.md"
-        
     },
     "api_version": "1.2.2",
     "timestamp": "2026-06-26T12:01:00.000000+00:00",

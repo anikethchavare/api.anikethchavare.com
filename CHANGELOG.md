@@ -44,6 +44,7 @@ The format will be:
 - Deleted instances where `Vercel Cron Jobs` was mentioned as the functionality no longer exists.
 - Updated documentation to reflect the integration of MongoDB Atlas (Vercel) for request logging.
 - Updated documentation to reflect the changes made to existing endpoints.
+- Fixed documentation with minor formatting cleanups.
 
 ## [1.3.2] - 2026-09-05
 

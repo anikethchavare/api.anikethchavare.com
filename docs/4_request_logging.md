@@ -28,7 +28,7 @@ The table below defines the exact fields extracted from the network lifecycle an
 
 <hr>
 
-## 2. 🧹 Date Retention
+## 2. 🧹 Data Retention
 
 To optimize storage space and protect transactional telemetry, the `request_logs` collection uses an automated **30-day Time-To-Live (TTL)** index on the `timestamp` field in MongoDB Atlas. Documents older than 30 days are automatically purged by MongoDB without requiring external scheduled jobs.
 

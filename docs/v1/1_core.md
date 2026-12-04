@@ -33,8 +33,6 @@ These endpoints are bound directly to the `app_v1` router and operate under the 
         "rate_limit": "60 requests per minute.",
         "help": "Check the API v1 documentation for available endpoints.",
         "docs": "https://github.com/anikethchavare/api.anikethchavare.com/tree/main/docs/v1/1_core.md"
-        
-        
     },
     "api_version": "1.2.1",
     "timestamp": "2026-06-19T11:37:05.738455+00:00",

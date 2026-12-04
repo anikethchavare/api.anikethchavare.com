@@ -11,7 +11,7 @@ Welcome to the documentation of `api.anikethchavare.com`. This is a high-perform
 
 ## 1. 🛡️ Global Security & Network Policy
 
-Every request routed  through the API is subject to strict security middleware layers before hitting destination routes:
+Every request routed through the API is subject to strict security middleware layers before hitting destination routes:
 
 * **CORS Policy:** Cross-Origin Resource Sharing (CORS) rules are set to allow complete access to the public. This allows any frontend application, mobile app, program, or client script to make requests to the API.
 * **Security Headers:** The API automatically injects robust security headers into every single response payload to safeguard transactions.
@@ -65,7 +65,6 @@ These base endpoints are attached directly to the underlying application instanc
         "rate_limit": "60 requests per minute.",
         "help": "Check the API documentation to learn how to use it.",
         "docs": "https://github.com/anikethchavare/api.anikethchavare.com/tree/main/docs/1_introduction.md"
-      
     },
     "api_version": "1.2.1",
     "timestamp": "2026-06-19T03:50:27.795509+00:00",

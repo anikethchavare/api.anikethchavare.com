@@ -6,7 +6,7 @@ This document serves as a comprehensive reference for the various global error t
 
 ## 1. ⚠️ Error Types
 
-The API strictly categorizes client and server-side exceptions into four explicit HTTP status codes.
+The API strictly categorizes client and server-side exceptions into five explicit HTTP status codes.
 
 ### 1. 404 Not Found
 
@@ -130,7 +130,6 @@ Handled entirely by the universal exception handler. This response is dispatched
         "path": "/sample",
         "report_issue": "https://github.com/anikethchavare/api.anikethchavare.com/issues",
         "help": "If this persists, please open an issue with the request_id."
-      
     },
     "api_version": "1.2.1",
     "timestamp": "2026-06-19T10:49:13.933441+00:00",

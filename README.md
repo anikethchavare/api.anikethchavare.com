@@ -38,7 +38,7 @@ Designed as a general-purpose utility engine, this **API** offers a versatile su
 2. **Developer-First Design:** Intuitive endpoint structures and comprehensive documentation designed to get you integrated in minutes.
 3. **Production-Ready Security:** Enterprise-grade security standards, including encrypted data handling and robust access controls.
 4. **Scalable Infrastructure:** A resilient backend engineered to handle increasing request volumes and complex workloads seamlessly.
-5. **Real-Time Health Diagnosis:** Built-in automated endpoint to monitor core application status and real-time database connection pool viability.
+5. **Real-Time Health Diagnosis:** Built-in automated endpoint to monitor core application status and real-time database connectivity.
 6. **Unified Response Architecture:** Enforces predictable response structures and global exception handling across all endpoints.
 
 <hr>
@@ -52,7 +52,7 @@ This project leverages a modern, asynchronous Python stack to provide a high-per
 * **Rate Limiting: [SlowAPI](https://github.com/laurents/slowapi) (v0.1.10)** – Enforces per-endpoint rate limits backed by [Upstash Redis](https://upstash.com) for distributed serverless quota tracking.
 * **Real-Time Messaging: [Ably Python SDK](https://github.com/ably/ably-python) (v3.1.4)** – Manages scoped capability tokens and real-time pub/sub infrastructure.
 * **Database: [MongoDB Atlas](https://www.mongodb.com/atlas)** – Telemetry and request logging storage handled via `pymongo` connection pooling with automated 30-day TTL retention.
-* **Deployment: [Vercel](https://vercel.com/)** –  Serverless hosting and edge-optimized global delivery.
+* **Deployment: [Vercel](https://vercel.com/)** – Serverless hosting and edge-optimized global delivery.
 
 <hr>
 

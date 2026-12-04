@@ -18,7 +18,6 @@ limitations under the License.
 
 # Imports
 from server import app
-from app.config import settings
 
 from fastapi.testclient import TestClient
 
